@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Date Proposal 💗</title>
+<style>
+  :root { --pink:#ff6f9f; --deep:#a83e69; --cream:#fff8f7; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; display:grid; place-items:center; padding:22px;
+    font-family: "Trebuchet MS", system-ui, sans-serif;
+    background: radial-gradient(circle at top left,#ffe0ea,transparent 42%),
+                linear-gradient(135deg,#fff5f2,#ffe8ef);
+    color:#63394b; overflow-x:hidden;
+  }
+  .card {
+    width:min(100%,520px); background:rgba(255,255,255,.88); border:1px solid #fff;
+    border-radius:28px; padding:34px 26px; text-align:center;
+    box-shadow:0 18px 55px rgba(168,62,105,.14);
+  }
+  .heart { font-size:48px; animation:beat 1.4s infinite; display:inline-block; }
+  @keyframes beat { 50% { transform:scale(1.16); } }
+  h1 { color:var(--deep); font-size:clamp(27px,7vw,38px); margin:12px 0; }
+  p { line-height:1.65; font-size:16px; }
+  .note { background:#fff2f6; border-radius:18px; padding:15px; margin:20px 0; }
+  label { display:block; text-align:left; font-weight:700; margin:16px 0 7px; color:#8b4a65; }
+  input, select {
+    width:100%; padding:13px 14px; border:1.5px solid #f3bfd0; border-radius:13px;
+    background:#fff; color:#63394b; font:inherit; outline:none;
+  }
+  input:focus, select:focus { border-color:var(--pink); box-shadow:0 0 0 3px #ff6f9f22; }
+  .buttons { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:22px; }
+  button {
+    border:0; border-radius:999px; padding:13px 23px; font:700 15px inherit;
+    font-family:inherit; font-size:15px; cursor:pointer; transition:.2s;
+  }
+  .yes { background:var(--pink); color:white; box-shadow:0 7px 16px #ff6f9f44; }
+  .yes:hover { transform:translateY(-2px); background:#f4548b; }
+  .no { background:#fff0f4; color:#a45b76; }
+  .small { font-size:12px; opacity:.7; margin-top:20px; }
+  #result { display:none; margin-top:22px; padding:18px; border-radius:18px; background:#fff0f5; }
+  #result h2 { color:var(--deep); margin:4px 0 8px; }
+  .sparkle { position:fixed; pointer-events:none; opacity:.55; animation:float 7s linear infinite; }
+  @keyframes float { from { transform:translateY(105vh) rotate(0); } to { transform:translateY(-10vh) rotate(300deg); } }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="heart">💗</div>
+  <h1>Hey Aarya…</h1>
+  <p>I have a very important question to ask you.</p>
+  <div class="note">
+    <p style="margin:0;font-size:19px"><strong>Will you go on a date with me?</strong> 🥹</p>
+    <p style="margin:8px 0 0">Just you, me, good food, lots of laughter, and a little bit of magic. ✨</p>
+  </div>
+
+  <label for="date">Pick our date 📅</label>
+  <input id="date" type="date">
+  <label for="time">What time works for you? ⏰</label>
+  <select id="time">
+    <option value="Anytime you like">You choose 💕</option>
+    <option>Morning</option><option>Afternoon</option><option>Evening</option><option>Night</option>
+  </select>
+
+  <div class="buttons">
+    <button class="yes" onclick="sayYes()">YES! 💖</button>
+    <button class="no" onclick="playfulNo()">Let me think 🙈</button>
+  </div>
+
+  <div id="result">
+    <div style="font-size:34px">🥰🎉💐</div>
+    <h2>YAY! It's a date!</h2>
+    <p id="confirmation"></p>
+    <p style="margin-bottom:0">I can't wait to make this a lovely memory with you. 💗</p>
+  </div>
+  <p class="small">P.S. The best part of my plan is spending time with you.</p>
+</div>
+<script>
+  const dateInput = document.getElementById('date');
+  const today = new Date();
+  const localToday = new Date(today.getTime() - today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  dateInput.min = localToday;
+  function sayYes() {
+    const date = dateInput.value;
+    if (!date) { dateInput.focus(); alert("Pick a date for our little adventure first 💗"); return; }
+    const pretty = new Date(date + "T12:00:00").toLocaleDateString(undefined,{weekday:"long", year:"numeric", month:"long", day:"numeric"});
+    document.getElementById('confirmation').textContent = "Our date: " + pretty + " · " + document.getElementById('time').value + ".";
+    document.getElementById('result').style.display = 'block';
+    document.getElementById('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  function playfulNo() {
+    const b = document.querySelector('.no');
+    b.textContent = ["Are you sure? 🥺","One tiny date? 💗","I'll bring the smiles! 😊"][Math.floor(Math.random()*3)];
+  }
+  for(let i=0;i<9;i++){
+    const s=document.createElement('div'); s.className='sparkle';
+    s.textContent=['♡','✨','💗'][i%3]; s.style.left=(Math.random()*100)+'vw';
+    s.style.animationDelay=(Math.random()*7)+'s'; s.style.fontSize=(16+Math.random()*18)+'px';
+    document.body.appendChild(s);
+  }
+</script>
+</body>
+</html>
